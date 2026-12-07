@@ -10,7 +10,7 @@ import static org.hamcrest.Matchers.*;
 
 public class AuthTest {
 
-    @Test(description = "EP - valid partition: valid credentials return a token")
+    @Test(description = "valid credentials return a token")
     public void shouldReturnTokenForValidCredentials() {
         AuthRequest credentials = new AuthRequest(Config.username(), Config.password());
 
@@ -25,7 +25,7 @@ public class AuthTest {
                 .body("$", not(hasKey("reason")));
     }
 
-    @Test(description = "EP - invalid partition: wrong password returns 'Bad credetials'. " +
+    @Test(description = "wrong password returns 'Bad credetials'. " +
             "BUG: API returns 200 instead of 401")
     public void shouldRejectWrongPassword() {
         AuthRequest credentials = new AuthRequest(Config.username(), "wrongPassword");

@@ -60,7 +60,7 @@ public class BookingLifecycleTest {
                 .statusCode(404);
     }
 
-    @Test(description = "State Transition - create -> read -> update "
+    @Test(description = "create -> read -> update "
             + "-> read (new data) -> delete -> read (404)")
     public void shouldCompleteFullCrudFlow() {
         int bookingId = BookingHelper.createBooking();
@@ -119,7 +119,7 @@ public class BookingLifecycleTest {
                 .statusCode(404);
     }
 
-    @Test(description = "State Transition - invalid transition: a deleted booking "
+    @Test(description = "a deleted booking "
             + "cannot be updated. BUG: API returns 405 instead of 404")
     public void shouldNotUpdateDeletedBooking() {
         int bookingId = BookingHelper.createBooking();

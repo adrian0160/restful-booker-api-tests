@@ -16,7 +16,7 @@ import static org.hamcrest.Matchers.*;
  */
 public class GetBookingTest {
 
-    @Test(description = "EP - valid partition: GET existing booking returns 200 " +
+    @Test(description = "GET existing booking returns 200 " +
             "and the same data sent on POST")
     public void shouldReturnBookingDetailsForExistingId() {
         int bookingId = BookingHelper.createBooking();
@@ -48,7 +48,7 @@ public class GetBookingTest {
     }
 
     @Test(dataProvider = "invalidBookingIds",
-            description = "EP + BVA - invalid partitions: GET with non-existent or " +
+            description = "GET with non-existent or " +
             "malformed ID returns 404")
     public void shouldReturn404ForInvalidBookingId(Object invalidId) {
         given()

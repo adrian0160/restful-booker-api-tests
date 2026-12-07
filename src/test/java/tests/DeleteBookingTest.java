@@ -22,7 +22,7 @@ public class DeleteBookingTest {
     }
 
     @Test(dataProvider = "deleteAuthScenarios",
-    description = "Decision Table - DELETE /booking with valid / invalid / missing token." +
+    description = "DELETE /booking with valid / invalid / missing token." +
     "BUG: successful DELETE returns 201 instead of 200/204")
     public void deleteBookingAuthorization(String tokenType, int expectedStatus) {
         int bookingId = BookingHelper.createBooking();

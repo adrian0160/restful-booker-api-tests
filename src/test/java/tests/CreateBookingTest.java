@@ -31,7 +31,7 @@ public class CreateBookingTest {
         return booking;
     }
 
-    @Test(description = "EP - valid partition: all valid fields create a booking")
+    @Test(description = "all valid fields create a booking")
     public void shouldCreateBookingWithValidData() {
         Map<String, Object> booking = validBooking(CHECKIN.plusDays(3));
 
@@ -64,7 +64,7 @@ public class CreateBookingTest {
     }
 
     @Test(dataProvider = "requiredFields",
-            description = "EP - invalid partition: missing required field is rejected. "
+            description = "missing required field is rejected. "
                     + "BUG: API returns 500 instead of 400")
     public void shouldRejectBookingWithMissingRequiredField(String missingField) {
         Map<String, Object> booking = validBooking(CHECKIN.plusDays(3));
@@ -103,7 +103,7 @@ public class CreateBookingTest {
                 .statusCode(expectedStatus);
     }
 
-    @Test(description = "EP - invalid partition (wrong type): totalprice as text. "
+    @Test(description = "totalprice as text. "
             + "BUG: accepted with 200 instead of 400")
     public void shouldRejectTotalpriceAsText() {
         Map<String, Object> booking = validBooking(CHECKIN.plusDays(3));

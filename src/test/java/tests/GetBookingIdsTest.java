@@ -13,7 +13,7 @@ import static org.hamcrest.Matchers.not;
  */
 public class GetBookingIdsTest {
 
-    @Test(description = "Decision Table - rule 1: firstname + lastname match -> booking found")
+    @Test(description = "firstname + lastname match -> booking found")
     public void shouldFindBookingByFirstnameAndLastname() {
         String firstname = "Adrian" + System.currentTimeMillis();
         int bookingId = BookingHelper.createBooking(firstname, "Test");
@@ -29,7 +29,7 @@ public class GetBookingIdsTest {
                 .body("bookingid", hasItem(bookingId));
     }
 
-    @Test(description = "Decision Table - rule 2: only firstname sent -> booking found")
+    @Test(description = "only firstname sent -> booking found")
     public void shouldFindBookingByFirstnameOnly() {
         String firstname = "Adrian" + System.currentTimeMillis();
         int bookingId = BookingHelper.createBooking(firstname, "Test");
@@ -44,7 +44,7 @@ public class GetBookingIdsTest {
                 .body("bookingid", hasItem(bookingId));
     }
 
-    @Test(description = "Decision Table - rule 3: only lastname sent -> booking found")
+    @Test(description = "only lastname sent -> booking found")
     public void shouldFindBookingByLastnameOnly() {
         String lastname = "Test" + System.currentTimeMillis();
         int bookingId = BookingHelper.createBooking("Adrian", lastname);
@@ -59,7 +59,7 @@ public class GetBookingIdsTest {
                 .body("bookingid", hasItem(bookingId));
     }
 
-    @Test(description = "Decision Table - rule 4: firstname matches, lastname wrong -> booking NOT found")
+    @Test(description = "firstname matches, lastname wrong -> booking NOT found")
     public void shouldNotFindBookingWhenLastnameIsWrong() {
         String firstname = "Adrian" + System.currentTimeMillis();
         int bookingId = BookingHelper.createBooking(firstname, "Test");

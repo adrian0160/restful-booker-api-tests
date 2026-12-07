@@ -20,9 +20,9 @@ public class PartialUpdateBookingTest {
         return booking;
     }
 
-    @Test(description = "EP - valid partition: PATCH firstname only changes firstname, "
+    @Test(description = "PATCH firstname only changes firstname, "
             + "all other fields stay the same"
-            + "Decision Table - Token sent, Token valid, Booking modified")
+            + "Token sent, Token valid, Booking modified")
     public void shouldUpdateOnlyFirstname() {
         int bookingId = BookingHelper.createBooking();
 
@@ -52,7 +52,7 @@ public class PartialUpdateBookingTest {
                 .body("additionalneeds", equalTo("Breakfast"));
     }
 
-    @Test(description = "BVA - lower boundary: PATCH with 0 fields (empty body) "
+    @Test(description = "PATCH with 0 fields (empty body) "
             + "keeps the booking unchanged")
     public void shouldKeepBookingUnchangedWithEmptyBody() {
         int bookingId = BookingHelper.createBooking();
@@ -79,7 +79,7 @@ public class PartialUpdateBookingTest {
                 .body("totalprice", equalTo(100));
     }
 
-    @Test(description = "Decision Table - Token sent, Token not valid, Booking not modified")
+    @Test(description = "Token sent, Token not valid, Booking not modified")
     public void shouldRejectPatchWithInvalidToken() {
         int bookingId = BookingHelper.createBooking();
 
@@ -94,7 +94,7 @@ public class PartialUpdateBookingTest {
                 .statusCode(403);
     }
 
-    @Test(description = "Decision Table - Token not sent, Token not valid or invalid, Booking not modified")
+    @Test(description = "Token not sent, Token not valid or invalid, Booking not modified")
     public void shouldRejectPatchWithoutToken() {
         int bookingId = BookingHelper.createBooking();
 
@@ -108,7 +108,7 @@ public class PartialUpdateBookingTest {
                 .statusCode(403);
     }
 
-    @Test(description = "EP - invalid partition: PATCH on non-existent ID. "
+    @Test(description = "PATCH on non-existent ID. "
             + "BUG: API returns 405 instead of 404")
     public void shouldRejectPatchForNonExistentId() {
         given()

@@ -29,7 +29,7 @@ public class UpdateBookingTest {
         return booking;
     }
 
-    @Test(description = "EP - valid partition: PUT with valid token updates all fields")
+    @Test(description = "PUT with valid token updates all fields")
     public void shouldUpdateBookingWithValidToken() {
         int bookingId = BookingHelper.createBooking();
 
@@ -59,7 +59,7 @@ public class UpdateBookingTest {
                 .body("additionalneeds", equalTo("Dinner"));
     }
 
-    @Test(description = "Decision Table - PUT with invalid token returns 403")
+    @Test(description = "PUT with invalid token returns 403")
     public void shouldRejectUpdateWithInvalidToken() {
         int bookingId = BookingHelper.createBooking();
 
@@ -74,7 +74,7 @@ public class UpdateBookingTest {
                 .statusCode(403);
     }
 
-    @Test(description = "Decision Table - PUT without token returns 403")
+    @Test(description = "PUT without token returns 403")
     public void shouldRejectUpdateWithoutToken() {
         int bookingId = BookingHelper.createBooking();
 
@@ -88,7 +88,7 @@ public class UpdateBookingTest {
                 .statusCode(403);
     }
 
-    @Test(description = "EP - invalid partition: PUT with missing required field returns 400")
+    @Test(description = "PUT with missing required field returns 400")
     public void shouldRejectUpdateWithMissingField() {
         int bookingId = BookingHelper.createBooking();
         Map<String, Object> booking = updatedBooking();
@@ -105,7 +105,7 @@ public class UpdateBookingTest {
                 .statusCode(400);
     }
 
-    @Test(description = "EP - invalid partition: PUT on non-existent ID. "
+    @Test(description = "PUT on non-existent ID. "
             + "BUG: API returns 405 instead of 404")
     public void shouldRejectUpdateForNonExistentId() {
         given()
